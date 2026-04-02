@@ -3,12 +3,12 @@ package com.example.demo.entity.dto.response;
 public class StudentPointResponse {
 
     private String subjectname;
-    private double point;
+    private Double point;
 
     public StudentPointResponse()
     {
     }
-    public StudentPointResponse(String subjectname, double point)
+    public StudentPointResponse(String subjectname, Double point)
     {
         this.subjectname = subjectname;
         this.point = point;
@@ -22,11 +22,11 @@ public class StudentPointResponse {
         this.subjectname = subjectname;
     }
 
-    public double getPoint() {
+    public Double getPoint() {
         return point;
     }
 
-    public void setPoint(double point) {
+    public void setPoint(Double point) {
         this.point = point;
     }
 }

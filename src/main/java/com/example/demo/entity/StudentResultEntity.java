@@ -12,7 +12,7 @@ public class StudentResultEntity {
 
 
     @Field("point")
-    private double point;
+    private Double point;
 
     @DBRef
     private StudentEntity student;
@@ -40,11 +40,11 @@ public class StudentResultEntity {
         this.subject = subject;
     }
 
-    public double getPoint() {
+    public Double getPoint() {
         return point;
     }
 
-    public void setPoint(double point) {
+    public void setPoint(Double point) {
         this.point = point;
     }
 

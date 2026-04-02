@@ -13,11 +13,11 @@ import java.util.Optional;
 @Service
 public class SubjectService {
 
-    private SubjectRepository subjectRepository;
+    private final SubjectRepository subjectRepository;
 
-    private StudentResultRepository studentResultRepository;
+    private final StudentResultRepository studentResultRepository;
 
-    public void setSubjectRepository(SubjectRepository subjectRepository, StudentResultRepository studentResultRepository) {
+    public SubjectService(SubjectRepository subjectRepository, StudentResultRepository studentResultRepository) {
         this.subjectRepository = subjectRepository;
         this.studentResultRepository = studentResultRepository;
     }

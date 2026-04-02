@@ -18,7 +18,7 @@ public class SubjectEntity {
 
     public SubjectEntity() {
     }
-    public SubjectEntity(String id, String name, double point) {
+    public SubjectEntity(String id, String name) {
         this.id = id;
         this.name = name;
     }

@@ -4,12 +4,12 @@ public class SubjectPoinResponse {
 
     private String studentName;
 
-    private double point;
+    private Double point;
 
     public SubjectPoinResponse(){
     }
 
-    public SubjectPoinResponse(String studentName, double point) {
+    public SubjectPoinResponse(String studentName, Double point) {
         this.studentName = studentName;
         this.point = point;
     }
@@ -22,11 +22,11 @@ public class SubjectPoinResponse {
         this.studentName = studentName;
     }
 
-    public double getPoint() {
+    public Double getPoint() {
         return point;
     }
 
-    public void setPoint(double point) {
+    public void setPoint(Double point) {
         this.point = point;
     }
 }

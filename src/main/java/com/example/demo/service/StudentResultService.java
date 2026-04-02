@@ -12,11 +12,11 @@ import org.springframework.stereotype.Service;
 @Service
 public class StudentResultService {
 
-    private StudentResultRepository studentResultRepository;
+    private final StudentResultRepository studentResultRepository;
 
-    private StudentRepository studentRepository;
+    private final StudentRepository studentRepository;
 
-    private SubjectRepository subjectRepository;
+    private final SubjectRepository subjectRepository;
 
     private StudentResultService(StudentResultRepository studentResultRepository, StudentRepository studentRepository, SubjectRepository subjectRepository) {
         this.studentResultRepository = studentResultRepository;
@@ -24,7 +24,7 @@ public class StudentResultService {
         this.subjectRepository = subjectRepository;
     }
 
-    public StudentResultEntity addpoint(String studentId,String subjectId,double point){
+    public StudentResultEntity addpoint(String studentId,String subjectId,Double point){
         StudentEntity student = studentRepository.findById(studentId).orElse(null);
         SubjectEntity subject = subjectRepository.findById(subjectId).orElse(null);
         StudentResultEntity studentResultEntity = new StudentResultEntity();
