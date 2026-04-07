@@ -49,11 +49,12 @@ public class StudentService {
 
     public List<StudentResultEntity> getStudentDetail(String id){
 
-        return studentResultRepository.findStudentResultEntityByStudent(id);
+        return studentResultRepository.findStudentResultEntityById(id);
     }
 
     public Page<StudentEntity> getStudentByName(String name,int page,int size){
         Pageable pageable = PageRequest.of(page, size);
         return studentRepository.findByNameContaining(name,pageable);
     }
+
 }
