@@ -7,7 +7,13 @@ import com.example.demo.repository.StudentRepository;
 import com.example.demo.repository.StudentResultRepository;
 import com.example.demo.repository.SubjectRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
 
 @Service
 public class StudentResultService {
@@ -32,5 +38,18 @@ public class StudentResultService {
         studentResultEntity.setSubject(subject);
         studentResultEntity.setPoint(point);
         return studentResultRepository.save(studentResultEntity);
+    }
+
+    public Page<StudentResultEntity> getByPointGreaterThan(Double point, int page, int size) {
+        Pageable pageable = PageRequest.of(page, size, Sort.by("point").descending());
+        return studentResultRepository.findByPointGreaterThan(point, pageable);
+    }
+
+    public List<StudentResultEntity> getTopStudent(){
+        return studentResultRepository.findTopStudent();
+    }
+
+    public List<StudentResultEntity> getStudentAndSubjectByName(String name,String subject_name){
+        return studentResultRepository.findCustom(name,subject_name);
     }
 }
